@@ -1,0 +1,24 @@
+name: Lead Finder
+on:
+workflow_dispatch: # adds a "Run workflow" button
+schedule:
+- cron: "0 4 * * *" # every day at 4:00 UTC = 9:00 AM Pakistan time
+jobs:
+find-leads:
+runs-on: ubuntu-latest
+timeout-minutes: 15
+steps:
+- name: Get the code
+uses: actions/checkout@v4
+- name: Set up Python
+uses: actions/setup-python@v5
+with:
+python-version: "3.12"
+- name: Install requests
+run: pip install requests
+- name: Find leads and draft emails
+run: python find_leads.py
+env:
+SHEET_URL: ${{ secrets.SHEET_URL }}
+SHEET_SECRET: ${{ secrets.SHEET_SECRET }}
+GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
